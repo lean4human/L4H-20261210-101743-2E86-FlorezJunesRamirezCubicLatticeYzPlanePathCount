@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101743-2E86-FlorezJunesRamirezCubicLatticeYzPlanePathCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N_{yz}(k)$ count the paths in $C_3^+(k)$ that lie entirely in the $yz$-plane, so $x(V_r)=0$ for every $0\\le r\\le k$. Does the following identity hold for every positive integer $k$?\n\n$$N_{yz}(k)=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.$$",
+          "title": "Flórez–Junes–Ramírez Conjecture 2 on cubic-lattice paths in the yz-plane",
+          "value": "The conjecture links a count of walks in a vertical coordinate plane to the sequence A002212 at index $k+1$, as listed in Table 4."
+        },
+        "zh": {
+          "statement": "令 $N_{yz}(k)$ 为 $C_3^+(k)$ 中完全位于 $yz$ 平面内的路径数，也就是每个顶点 $V_r$（$0\\le r\\le k$）都满足 $x(V_r)=0$ 的路径数。对每个正整数 $k$，下式都成立吗？\n\n$$N_{yz}(k)=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.$$",
+          "title": "Flórez–Junes–Ramírez 猜想 2 的三维立方格 yz 平面路径计数",
+          "value": "该猜想把竖直坐标平面内的路径计数与表 4 所列整数数列 A002212 的第 $k+1$ 项联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigoberto Flórez",
+          "Leandro Junes",
+          "José L. Ramírez"
+        ],
+        "locator": "§6, Conjecture 2, p. 23. The path family is defined in §2, p. 3, and the yz-plane data appear in Table 4 on p. 24.",
+        "path": "README.md",
+        "prior_credit": "Flórez, Junes, and Ramírez posed Conjecture 2. The cited TrureTuring theorem gives a counterexample at $k=3$ under the original path definition.",
+        "revision": "dbcb0d16031b158b2cbe8f1e03dc44824a087494",
+        "sha256": "cc2bce55cae6beefc67dcc050e4b76daef5988a2b02cc9b7ca20af0a36ed3a11"
+      },
+      "state": "preparing",
+      "target_digest": "2100a87e482c2df50c8d8d140ce3b983c4a898b0398402ae645ef269f8a218df"
+    }
+  }
 }
