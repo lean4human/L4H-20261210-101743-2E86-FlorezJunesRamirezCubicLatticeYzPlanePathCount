@@ -30,11 +30,11 @@
           "Leandro Junes",
           "José L. Ramírez"
         ],
-        "locator": "§6, Conjecture 2, p. 23. The path family is defined in §2, p. 3, and the yz-plane data appear in Table 4 on p. 24.",
+        "locator": "Section 6, Conjecture 2, printed and PDF p. 23. Section 2, p. 3 defines the path family. Table 4, second row, p. 24 lists the proposed yz-plane counts.",
         "path": "README.md",
-        "prior_credit": "Flórez, Junes, and Ramírez posed Conjecture 2. The cited TrureTuring theorem gives a counterexample at $k=3$ under the original path definition.",
-        "revision": "dbcb0d16031b158b2cbe8f1e03dc44824a087494",
-        "sha256": "cc2bce55cae6beefc67dcc050e4b76daef5988a2b02cc9b7ca20af0a36ed3a11"
+        "prior_credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 2. Their Theorem 13 gives the actual count by deleting the identically zero first coordinate and applying the dimension-two case. Their Figure 1 gives fourteen paths at length three. The proposed sum is thirty-six at that length, as in Table 4. The pinned Trureturing declaration result2 formalizes this counterexample under the printed path conditions.",
+        "revision": "55cc64e70bb08979d7559394cc05889b4b116e74",
+        "sha256": "88d0d7c600bb43d303045c033feca45512a70fd7794700ad126a038fa02297db"
       },
       "state": "preparing",
       "target_digest": "2100a87e482c2df50c8d8d140ce3b983c4a898b0398402ae645ef269f8a218df"
