@@ -11,17 +11,17 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Let $N_{yz}(k)$ count the paths in $C_3^+(k)$ that lie entirely in the $yz$-plane, so $x(V_r)=0$ for every $0\\le r\\le k$. Does the following identity hold for every positive integer $k$?\n\n$$N_{yz}(k)=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.$$",
           "title": "Flórez–Junes–Ramírez Conjecture 2 on cubic-lattice paths in the yz-plane",
-          "value": "The conjecture links a count of walks in a vertical coordinate plane to the sequence A002212 at index $k+1$, as listed in Table 4."
+          "value": "The conjecture asks whether a sum of products of binomial coefficients counts paths lying entirely in the plane spanned by the second and third coordinate axes. The second row of Table 4 identifies the proposed values with terms of integer sequence A002212 at the index one greater than the path length. At length three the actual count is fourteen and the proposed sum is thirty-six."
         },
         "zh": {
           "statement": "令 $N_{yz}(k)$ 为 $C_3^+(k)$ 中完全位于 $yz$ 平面内的路径数，也就是每个顶点 $V_r$（$0\\le r\\le k$）都满足 $x(V_r)=0$ 的路径数。对每个正整数 $k$，下式都成立吗？\n\n$$N_{yz}(k)=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.$$",
           "title": "Flórez–Junes–Ramírez 猜想 2 的三维立方格 yz 平面路径计数",
-          "value": "该猜想把竖直坐标平面内的路径计数与表 4 所列整数数列 A002212 的第 $k+1$ 项联系起来。"
+          "value": "猜想询问一个含二项式系数的和式能否计数完全位于第二、第三坐标轴所张平面内的路径。表 4 第二行将猜想值对应到整数数列 A002212 中索引比路径长度大一的项。长度三时，实际路径数为十四，猜想中的和为三十六。"
         }
       },
       "source": {
@@ -30,11 +30,11 @@
           "Leandro Junes",
           "José L. Ramírez"
         ],
-        "locator": "Section 6, Conjecture 2, printed and PDF p. 23. Section 2, p. 3 defines the path family. Table 4, second row, p. 24 lists the proposed yz-plane counts.",
+        "locator": "Section 6, Conjecture 2, printed and PDF page 23. Section 2 on page 3 defines the path family. The second row of Table 4 on page 24 lists the proposed values.",
         "path": "README.md",
-        "prior_credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 2. Their Theorem 13 gives the actual count by deleting the identically zero first coordinate and applying the dimension-two case. Their Figure 1 gives fourteen paths at length three. The proposed sum is thirty-six at that length, as in Table 4. The pinned Trureturing declaration result2 formalizes this counterexample under the printed path conditions.",
-        "revision": "55cc64e70bb08979d7559394cc05889b4b116e74",
-        "sha256": "88d0d7c600bb43d303045c033feca45512a70fd7794700ad126a038fa02297db"
+        "prior_credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 2. Deleting the zero first coordinate maps these paths bijectively to the two-dimensional family in their Theorem 13 on page 19, with the original height and length preserved. The theorem and Figure 1 give fourteen paths at length three. The conjectured sum is thirty-six at that length, as in Table 4 on page 24. The fixed Trureturing formalization gives the same counterexample.",
+        "revision": "a340eef812e1c157d3e50f8a8a79868d79c10bfa",
+        "sha256": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286"
       },
       "state": "preparing",
       "target_digest": "2100a87e482c2df50c8d8d140ce3b983c4a898b0398402ae645ef269f8a218df"
