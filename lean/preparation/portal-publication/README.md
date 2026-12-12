@@ -26,14 +26,24 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Rigoberto Flórez, Leandro Junes, José L. Ramírez
 
-Location: Section 6, Conjecture 2, printed and PDF p. 23. Section 2, p. 3 defines the path family. Table 4, second row, p. 24 lists the proposed yz-plane counts.
+Location: Section 6, Conjecture 2, printed and PDF page 23. Section 2 on page 3 defines the path family. The second row of Table 4 on page 24 lists the proposed values.
 
-Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 2. Their Theorem 13 gives the actual count by deleting the identically zero first coordinate and applying the dimension-two case. Their Figure 1 gives fourteen paths at length three. The proposed sum is thirty-six at that length, as in Table 4. The pinned Trureturing declaration result2 formalizes this counterexample under the printed path conditions.
+Registration kind: `written-result`
 
-Previous manuscript commit: `dbcb0d16031b158b2cbe8f1e03dc44824a087494`
+Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 2. Deleting the zero first coordinate maps these paths bijectively to the two-dimensional family in their Theorem 13 on page 19, with the original height and length preserved. The theorem and Figure 1 give fourteen paths at length three. The conjectured sum is thirty-six at that length, as in Table 4 on page 24. The fixed Trureturing formalization gives the same counterexample.
+
+Previous manuscript commit: `55cc64e70bb08979d7559394cc05889b4b116e74`
 
 ## 中文题面
 
 令 $N_{yz}(k)$ 为 $C_3^+(k)$ 中完全位于 $yz$ 平面内的路径数，也就是每个顶点 $V_r$（$0\le r\le k$）都满足 $x(V_r)=0$ 的路径数。对每个正整数 $k$，下式都成立吗？
 
 $$N_{yz}(k)=\sum_{i=1}^{k+1}\frac{\binom{2i}{i}\binom{k}{i-1}}{i+1}.$$
+
+## Mathematical value
+
+The conjecture asks whether a sum of products of binomial coefficients counts paths lying entirely in the plane spanned by the second and third coordinate axes. The second row of Table 4 identifies the proposed values with terms of integer sequence A002212 at the index one greater than the path length. At length three the actual count is fourteen and the proposed sum is thirty-six.
+
+## 中文价值说明
+
+猜想询问一个含二项式系数的和式能否计数完全位于第二、第三坐标轴所张平面内的路径。表 4 第二行将猜想值对应到整数数列 A002212 中索引比路径长度大一的项。长度三时，实际路径数为十四，猜想中的和为三十六。
