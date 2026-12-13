@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty prefix sums to zero. At k = 1 the underlying cubic path type has six choices before filtering.",
+      "clause": "signed-coordinate-steps",
+      "conclusion": "Taking successive differences recovers the unique signed step sequence from any path in the paper.",
+      "definitions": "Fin 3 selects e_x, e_y or e_z and Bool selects the sign. The integer prefix sum builds vertices from the origin.",
+      "dependencies": "Target.lean lines 10–17 use the finite function type and integer sums.",
+      "hypotheses": "Paths have exactly k unit coordinate steps and start at the origin.",
+      "nonvacuity": "The sequence consisting only of positive y steps exists for every k and meets both filters.",
+      "quantifiers": "Each of the k step positions is indexed by Fin k and has an independent choice.",
+      "scope_and_credit": "Section 2, printed page 3, defines a path by its signed coordinate differences. The yz condition is imposed on this ambient cubic path type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the sum is empty. At r = k it includes all k steps.",
+      "clause": "prefix-vertices",
+      "conclusion": "The function is the coordinate vector of the vertex V_r defined in Section 2.",
+      "definitions": "The predicate i < r selects exactly the first r positions. The axis check adds the signed unit contribution only to coordinate c.",
+      "dependencies": "The same partial sum underlies plane membership and both height conditions.",
+      "hypotheses": "The initial vertex is zero and the sum is over the step sequence of the given path.",
+      "nonvacuity": "In a positive y step sequence the prefix coordinates are (0, r, 0).",
+      "quantifiers": "For the relevant vertices r runs from zero through k and c runs over the three coordinates.",
+      "scope_and_credit": "Section 2, printed page 3, defines V_r as the algebraic sum of the first r signed steps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin already has height zero. The inequality admits visits to height zero.",
+      "clause": "nonnegative-prefix-height",
+      "conclusion": "The first conjunct implements membership in the upper half-lattice for every prefix.",
+      "definitions": "Coordinate 2 is the zero-indexed third coordinate, the height z.",
+      "dependencies": "Target.lean lines 16–22 implement the paper’s prefix sum and the C_3^+ height filter.",
+      "hypotheses": "Every nonempty prefix, including the terminal prefix, must have nonnegative height.",
+      "nonvacuity": "Positive y steps have all heights zero. A down step followed by an up step violates this clause even when the endpoint has height zero.",
+      "quantifiers": "Fin (k + 1) with 0 < r gives every r from 1 to k.",
+      "scope_and_credit": "Section 2, printed page 3, defines C_n^+ by intersection with the family requiring nonnegative prefixes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the surviving yz-plane steps are the two horizontal y directions.",
+      "clause": "terminal-zero-height",
+      "conclusion": "The last vertex lies on the xy-plane and, after the yz-plane restriction, on the y-axis.",
+      "definitions": "Coordinate 2 of the full prefix sum is the terminal height z.",
+      "dependencies": "The second conjunct of FlorezYzInCThreePlus is combined with plane membership in florezYzCount.",
+      "hypotheses": "Membership in C_3^+ requires terminal z equal to zero as well as nonnegative prefix heights.",
+      "nonvacuity": "A positive y step sequence satisfies the equality at any k. A positive z step followed by horizontal steps fails it.",
+      "quantifiers": "This independent equality applies to the vertex after all k steps.",
+      "scope_and_credit": "Section 2, printed page 3, defines the terminal height zero family used in the intersection C_n^+.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin and the endpoint are in the plane. A path with a first x step and a later reverse x step fails at the intermediate vertex.",
+      "clause": "entire-yz-plane-en",
+      "conclusion": "Adjacent vertices in the plane have their connecting segment in the plane, so the entire path stays in the plane.",
+      "definitions": "Coordinate 0 is the first coordinate x. Its zero set is the plane spanned by the second and third axes.",
+      "dependencies": "Target.lean lines 16–17 compute x(V_r), and lines 26–27 check it at every nonempty prefix.",
+      "hypotheses": "All prefix vertices have x coordinate zero.",
+      "nonvacuity": "Positive or negative y steps give paths in this plane at every positive length.",
+      "quantifiers": "There is a plane constraint for each vertex. The Lean range covers r = 1 through k, and r = 0 follows from the zero origin.",
+      "scope_and_credit": "Conjecture 2 on printed page 23 uses the yz-plane. The English manuscript expresses complete containment by zero first coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin and the endpoint are in the plane. A path with a first x step and a later reverse x step fails at the intermediate vertex.",
+      "clause": "entire-yz-plane-zh",
+      "conclusion": "Adjacent vertices in the plane have their connecting segment in the plane, so the entire path stays in the plane.",
+      "definitions": "Coordinate 0 is the first coordinate x. Its zero set is the plane spanned by the second and third axes.",
+      "dependencies": "Target.lean lines 16–17 compute x(V_r), and lines 26–27 check it at every nonempty prefix.",
+      "hypotheses": "All prefix vertices have x coordinate zero.",
+      "nonvacuity": "Positive or negative y steps give paths in this plane at every positive length.",
+      "quantifiers": "There is a plane constraint for each vertex. The Lean range covers r = 1 through k, and r = 0 follows from the zero origin.",
+      "scope_and_credit": "The Chinese manuscript gives the same vertex condition, and the fixed Chinese assumptions supply the same step and height conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 3, eight eligible paths use only y steps. Six more use one positive z step before one negative z step and have one signed y step.",
+      "clause": "count-of-eligible-paths",
+      "conclusion": "Each eligible paper path contributes exactly one to N_yz(k).",
+      "definitions": "The cardinality counts the sequences passing both the C_3^+ and yz-plane predicates.",
+      "dependencies": "The finite path type, partial sums and both decidability instances define the filtered Finset.",
+      "hypotheses": "Both filters are applied to each sequence.",
+      "nonvacuity": "The positive y sequence ensures the filtered family is nonempty for all positive k.",
+      "quantifiers": "For each k, Finset.univ lists all length-k signed step sequences.",
+      "scope_and_credit": "Conjecture 2 specifies this path count. Deleting the zero first coordinate gives the C_2^+ family counted by Theorem 13 on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes k = 1 and k = 3, with k = 0 outside its scope.",
+      "clause": "all-positive-lengths-en",
+      "conclusion": "The equality is asserted at every positive length.",
+      "definitions": "The count and formula are natural-number-valued functions of the same k.",
+      "dependencies": "The target compares the count and formula defined in Target.lean lines 38–44.",
+      "hypotheses": "Length positivity is the only hypothesis on the outer variable k.",
+      "nonvacuity": "The premise is inhabited, with k = 3 supplying the fixed counterexample.",
+      "quantifiers": "The target quantifies over natural numbers k satisfying 1 ≤ k.",
+      "scope_and_credit": "This matches the opening “For k ≥ 1” of the authors’ Conjecture 2. Either direction decides the stated yes-or-no question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes k = 1 and k = 3, with k = 0 outside its scope.",
+      "clause": "all-positive-lengths-zh",
+      "conclusion": "The equality is asserted at every positive length.",
+      "definitions": "The count and formula are natural-number-valued functions of the same k.",
+      "dependencies": "The target compares the count and formula defined in Target.lean lines 38–44.",
+      "hypotheses": "Length positivity is the only hypothesis on the outer variable k.",
+      "nonvacuity": "The premise is inhabited, with k = 3 supplying the fixed counterexample.",
+      "quantifiers": "The target quantifies over natural numbers k satisfying 1 ≤ k.",
+      "scope_and_credit": "The Chinese question has the same universal positive-integer scope as the English manuscript and Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 1 and i = k + 1 the second factor is one. For k = 3 the four summands 1, 6, 15 and 14 add to 36.",
+      "clause": "printed-binomial-sum",
+      "conclusion": "Every natural quotient is exact, so the Lean right side gives the printed sum in both manuscript languages.",
+      "definitions": "The two factors are choose(2i, i) and choose(k, i − 1), and the divisor is i + 1.",
+      "dependencies": "Fixed upstream lines 128–132 exhibit the needed Mathlib divisibility. Target.lean lines 43–47 connect the sum to the claim.",
+      "hypotheses": "On this range i − 1 agrees with natural subtraction and the divisor is positive. The central binomial coefficient is divisible by i + 1.",
+      "nonvacuity": "Even at k = 1 the interval has two indices. The sum and the count can be directly compared.",
+      "quantifiers": "The summation is over the closed range 1 ≤ i ≤ k + 1.",
+      "scope_and_credit": "The display is the formula on printed and PDF page 23. Table 4 on page 24 lists 36 as the proposed value for k = 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d98c8d48044b5c851299476c437c9c6dd64a65f10466d20a18ad12cf3a68458a",
+  "repository": "lean4human/L4H-20261210-101743-2E86-FlorezJunesRamirezCubicLatticeYzPlanePathCount",
+  "reviewer_operation": "site-review-LhbNVAEvPSM1G8xX7G_PFyi02O7Q8Ext8mDdcDRgNV4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez jointly pose Conjecture 2 on Section 6, printed and PDF page 23, of Further Results on Paths in an n-Dimensional Cubic Lattice, Journal of Integer Sequences 21 (2018), Article 18.1.2. The page 27 publication note confirms December 20, 2017. There is one equality over all positive lengths and it contains the full path family once the Section 2 definitions are expanded. The frozen Lean statement and both translations retain the signed axis steps, strict range for nonempty prefixes, nonnegative third coordinate, zero final third coordinate, whole-path yz-plane constraint and every summand. The preamble of Section 6 and Table 4 distinguish the xy proposition, the xz conjecture and the yz conjecture. At revision 8, content.references[0] records the paper as original-conjecture and names the three proposers. References[3] is the pinned Trureturing prior-solution for claim2 and result2. References[4] is the original paper’s Theorem 13, part (2), equation (12), and its dimension-two specialization, also recorded as prior-solution. Deleting the first coordinate gives a bijection with C_2^+(k) with inverse (y,z) ↦ (0,y,z). Theorem 13 yields Catalan number C_(k+1), and Figure 1 and Table 1 confirm fourteen at k = 3. Table 4’s conjectured value at that length, thirty-six, agrees with the printed sum. Theorem 13 thus supplies a refutation by direct deduction, supporting written-result registration. The conjecture form records the authors’ explicit presentation of the identity in Section 6. The Trureturing declaration independently formalizes the same counterexample. The two prior-solution roles are present in the saved revision. The English and Chinese statement strings match the frozen README. The English assumptions also match the README, and the Chinese assumptions in admin-current.json translate the signed steps and both height constraints. The frozen README starts with the English title. The Chinese display title is supplied by the same-revision translations.zh.title. The fixed KaTeX 0.19.1 record for admin-current.json matches every formula string and display mode in both statement and assumptions fields. It reports no warnings across its 42 fields, including one summation display per language.",
+  "source_digest": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286",
+  "target_id": "proposition"
+}

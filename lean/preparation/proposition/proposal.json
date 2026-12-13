@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A length-$k$ path in the cubic lattice $\\mathbb Z^3$ starts at the origin and each step is one of $\\pm e_x,\\pm e_y,\\pm e_z$, where $e_x,e_y,e_z$ are the coordinate unit vectors.",
+      "id": "signed-coordinate-steps",
+      "lean_fragment": "abbrev FlorezYzStep := Fin 3 × Bool\n\n/-- A path of length `k` is a sequence of `k` steps starting at the origin. -/\nabbrev FlorezYzPath (k : ℕ) := Fin k → FlorezYzStep\n\n/-- `V_r`: the coordinate vector after the first `r` steps. -/\ndef florezYzPartialSum {k : ℕ} (P : FlorezYzPath k) (r : ℕ) : Fin 3 → ℤ := fun c =>\n  ∑ i : Fin k, if (i : ℕ) < r ∧ (P i).1 = c then (if (P i).2 then 1 else -1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $V_r$ be the vertex after $r$ steps.",
+      "id": "prefix-vertices",
+      "lean_fragment": "def florezYzPartialSum {k : ℕ} (P : FlorezYzPath k) (r : ℕ) : Fin 3 → ℤ := fun c =>\n  ∑ i : Fin k, if (i : ℕ) < r ∧ (P i).1 = c then (if (P i).2 then 1 else -1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$z(V_r)\\ge 0$ for every $1\\le r\\le k$",
+      "id": "nonnegative-prefix-height",
+      "lean_fragment": "∀ r : Fin (k + 1), 0 < (r : ℕ) → 0 ≤ florezYzPartialSum P r 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $z(V_k)=0$.",
+      "id": "terminal-zero-height",
+      "lean_fragment": "florezYzPartialSum P k 2 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that lie entirely in the $yz$-plane, so $x(V_r)=0$ for every $0\\le r\\le k$.",
+      "id": "entire-yz-plane-en",
+      "lean_fragment": "def FlorezYzInPlane {k : ℕ} (P : FlorezYzPath k) : Prop :=\n  ∀ r : Fin (k + 1), 0 < (r : ℕ) → florezYzPartialSum P r 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "完全位于 $yz$ 平面内的路径数，也就是每个顶点 $V_r$（$0\\le r\\le k$）都满足 $x(V_r)=0$ 的路径数。",
+      "id": "entire-yz-plane-zh",
+      "lean_fragment": "def FlorezYzInPlane {k : ℕ} (P : FlorezYzPath k) : Prop :=\n  ∀ r : Fin (k + 1), 0 < (r : ℕ) → florezYzPartialSum P r 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N_{yz}(k)$ count the paths in $C_3^+(k)$ that lie entirely in the $yz$-plane",
+      "id": "count-of-eligible-paths",
+      "lean_fragment": "def florezYzCount (k : ℕ) : ℕ :=\n  (Finset.univ.filter fun P : FlorezYzPath k => FlorezYzInCThreePlus P ∧ FlorezYzInPlane P).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following identity hold for every positive integer $k$?",
+      "id": "all-positive-lengths-en",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ k, 1 ≤ k → florezYzCount k = florezYzFormula k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $k$，下式都成立吗？",
+      "id": "all-positive-lengths-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ k, 1 ≤ k → florezYzCount k = florezYzFormula k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$N_{yz}(k)=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.$$",
+      "id": "printed-binomial-sum",
+      "lean_fragment": "  ∑ i ∈ Finset.Icc 1 (k + 1), Nat.choose (2 * i) i * Nat.choose k (i - 1) / (i + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a340eef812e1c157d3e50f8a8a79868d79c10bfa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the authors’ full conjecture as an equality for every positive length. The fixed formal refutation uses length three, where the path count is fourteen and the proposed sum is thirty-six.",
+      "credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 2 in their Journal of Integer Sequences paper. Their Theorem 13 also gives the actual count through its two-dimensional specialization. Trureturing formalized the length-three refutation.",
+      "motivation": "The paper asks whether a binomial sum counts upper-half cubic-lattice paths confined to the plane spanned by the second and third axes. The question follows Proposition 20, which counts paths confined to the horizontal plane.",
+      "statement": "Let $N_{yz}(k)$ count the paths in $C_3^+(k)$ that lie entirely in the $yz$-plane, so $x(V_r)=0$ for every $0\\le r\\le k$. Does the following identity hold for every positive integer $k$?\n\n$$N_{yz}(k)=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.$$",
+      "title": "Flórez–Junes–Ramírez Conjecture 2 on cubic-lattice paths in the yz-plane"
+    },
+    "zh": {
+      "contribution": "Lean 按论文定义表示各前缀、终点和全程平面约束，保留所有正整数长度上的等式。固定上游否证在长度三得到实际路径数十四、猜想和三十六。",
+      "credit": "Rigoberto Flórez、Leandro Junes 和 José L. Ramírez 在论文第 6 节提出猜想 2。论文定理 13 的二维特例给出实际路径数。Trureturing 形式化了长度三的反例。",
+      "motivation": "论文先在命题 20 计数完全位于水平面的路径，再问一个含二项式系数的和式能否计数完全位于第二、第三坐标轴所张平面内的路径。",
+      "statement": "令 $N_{yz}(k)$ 为 $C_3^+(k)$ 中完全位于 $yz$ 平面内的路径数，也就是每个顶点 $V_r$（$0\\le r\\le k$）都满足 $x(V_r)=0$ 的路径数。对每个正整数 $k$，下式都成立吗？\n\n$$N_{yz}(k)=\\sum_{i=1}^{k+1}\\frac{\\binom{2i}{i}\\binom{k}{i-1}}{i+1}.$$",
+      "title": "Flórez–Junes–Ramírez 猜想 2 的三维立方格 yz 平面路径计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101743-2E86-FlorezJunesRamirezCubicLatticeYzPlanePathCount",
+  "review_scope": {
+    "boundary_cases": "The origin is automatically in the plane at height zero. The last prefix is included in the plane and nonnegativity conditions and separately has height zero. The summation includes both endpoints. The example at k = 3 lies in the quantified range.",
+    "correspondence": {
+      "conclusion": "The cardinality equals the printed binomial sum for every allowed k. Its negation is witnessed at k = 3.",
+      "correspondence": "The frozen Target.lean uses zero-based axes, signed steps, integer partial sums, two decidable filters and a closed finite sum. The same coordinates, inequalities, summation bounds and factors appear in the English and Chinese statements and assumptions. Every quotient is exact by central-binomial divisibility.",
+      "definitions": "Section 2, printed page 3, defines signed unit coordinate steps from the origin and V_r by prefix addition. Consecutive vertices recover the signed step sequence uniquely.",
+      "hypotheses": "k is any positive integer. The counted paths have x(V_r) = 0 at every vertex, z(V_r) ≥ 0 for every nonempty prefix, and z(V_k) = 0.",
+      "reviewer": "site-review-LhbNVAEvPSM1G8xX7G_PFyi02O7Q8Ext8mDdcDRgNV4",
+      "scope": "The question is the complete yes-or-no identity of Conjecture 2 for the yz-plane. A proof of the equality for all positive lengths or a single valid counterexample decides it.",
+      "source_statement": "Section 6, Conjecture 2, printed and PDF page 23, reads “For k ≥ 1, the number of paths in C3+ (k) that are completely contained in the yz−plane is” followed by the sum from i = 1 to k + 1 of binom(2i, i) binom(k, i − 1) divided by i + 1."
+    },
+    "dependencies": "Original definitions on page 3, Figure 1 on page 4, Theorem 13 and its dimension-two specialization on page 19, Conjecture 2 on page 23, Table 4 on page 24, and the publication note on page 27. The fixed Trureturing module gives the exact-division check and result2. The existing Solution.lean uses definitional equality to change the frozen target’s negation to the negation of claim2.",
+    "domains": "k ranges over positive natural numbers. For each k the ambient path type is Fin k → Fin 3 × Bool. Prefix vertices are in the cubic integer lattice.",
+    "nonvacuity": "For every positive k the all-positive-y path satisfies the filters. At k = 3, counting paths with zero or two vertical steps gives 8 + 6 = 14, whereas the exact sum gives 36.",
+    "preparer": "site-publication-a340eef812e1c157d3e50f8a8a79868d79c10bfa",
+    "reviewer": "site-review-LhbNVAEvPSM1G8xX7G_PFyi02O7Q8Ext8mDdcDRgNV4",
+    "source_sha256": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286",
+    "target_digest": "2100a87e482c2df50c8d8d140ce3b983c4a898b0398402ae645ef269f8a218df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigoberto Flórez",
+      "Leandro Junes",
+      "José L. Ramírez"
+    ],
+    "locator": "Section 6, Conjecture 2, printed and PDF page 23. Section 2 on page 3 defines the path family. The second row of Table 4 on page 24 lists the proposed values.",
+    "path": "README.md",
+    "prior_credit": "Rigoberto Flórez, Leandro Junes, and José L. Ramírez posed Conjecture 2. Deleting the zero first coordinate maps these paths bijectively to the two-dimensional family in their Theorem 13 on page 19, with the original height and length preserved. The theorem and Figure 1 give fourteen paths at length three. The conjectured sum is thirty-six at that length, as in Table 4 on page 24. The fixed Trureturing formalization gives the same counterexample.",
+    "revision": "a340eef812e1c157d3e50f8a8a79868d79c10bfa",
+    "sha256": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286"
+  },
+  "source_digest": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286",
+  "sources": {
+    "README.md": {
+      "sha256": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Central\nimport Mathlib.Order.Interval.Finset.Nat\n\nopen scoped BigOperators\n\n/-- A signed coordinate step `±e_j` in the 3-dimensional cubic lattice: an axis and a sign. -/\nabbrev FlorezYzStep := Fin 3 × Bool\n\n/-- A path of length `k` is a sequence of `k` steps starting at the origin. -/\nabbrev FlorezYzPath (k : ℕ) := Fin k → FlorezYzStep\n\n/-- `V_r`: the coordinate vector after the first `r` steps. -/\ndef florezYzPartialSum {k : ℕ} (P : FlorezYzPath k) (r : ℕ) : Fin 3 → ℤ := fun c =>\n  ∑ i : Fin k, if (i : ℕ) < r ∧ (P i).1 = c then (if (P i).2 then 1 else -1) else 0\n\n/-- Printed `C_3^+(k)`: the third coordinate of `V_r` is non-negative for all\n`0 < r ≤ k`, and the third coordinate of `V_k` is zero. -/\ndef FlorezYzInCThreePlus {k : ℕ} (P : FlorezYzPath k) : Prop :=\n  (∀ r : Fin (k + 1), 0 < (r : ℕ) → 0 ≤ florezYzPartialSum P r 2) ∧ florezYzPartialSum P k 2 = 0\n\n/-- \"Completely contained in the yz-plane\": every vertex `V_r`, `0 < r ≤ k`,\nhas first coordinate zero. -/\ndef FlorezYzInPlane {k : ℕ} (P : FlorezYzPath k) : Prop :=\n  ∀ r : Fin (k + 1), 0 < (r : ℕ) → florezYzPartialSum P r 0 = 0\n\ninstance instDecidablePredFlorezYzInCThreePlus {k : ℕ} : DecidablePred (@FlorezYzInCThreePlus k) := fun P => by\n  unfold FlorezYzInCThreePlus\n  infer_instance\n\ninstance instDecidablePredFlorezYzInPlane {k : ℕ} : DecidablePred (@FlorezYzInPlane k) := fun P => by\n  unfold FlorezYzInPlane\n  infer_instance\n\n/-- The number of paths in `C_3^+(k)` completely contained in the yz-plane. -/\ndef florezYzCount (k : ℕ) : ℕ :=\n  (Finset.univ.filter fun P : FlorezYzPath k => FlorezYzInCThreePlus P ∧ FlorezYzInPlane P).card\n\n/-- The printed right-hand side `Σ_{i=1}^{k+1} C(2i,i) C(k,i-1)/(i+1)`\n(each summand's division is exact). -/\ndef florezYzFormula (k : ℕ) : ℕ :=\n  ∑ i ∈ Finset.Icc 1 (k + 1), Nat.choose (2 * i) i * Nat.choose k (i - 1) / (i + 1)\n\n/-- Conjecture 2 as printed: for `k ≥ 1`, the yz-plane count equals the binomial sum. -/\ndef wishpool_target_prop : Prop := ∀ k, 1 ≤ k → florezYzCount k = florezYzFormula k\n",
+    "state": "preparing",
+    "target_digest": "2100a87e482c2df50c8d8d140ce3b983c4a898b0398402ae645ef269f8a218df"
+  },
+  "target_id": "proposition"
+}
