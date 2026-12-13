@@ -24,6 +24,30 @@
           "value": "猜想询问一个含二项式系数的和式能否计数完全位于第二、第三坐标轴所张平面内的路径。表 4 第二行将猜想值对应到整数数列 A002212 中索引比路径长度大一的项。长度三时，实际路径数为十四，猜想中的和为三十六。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin is automatically in the plane at height zero. The last prefix is included in the plane and nonnegativity conditions and separately has height zero. The summation includes both endpoints. The example at k = 3 lies in the quantified range.",
+        "correspondence": {
+          "conclusion": "The cardinality equals the printed binomial sum for every allowed k. Its negation is witnessed at k = 3.",
+          "correspondence": "The frozen Target.lean uses zero-based axes, signed steps, integer partial sums, two decidable filters and a closed finite sum. The same coordinates, inequalities, summation bounds and factors appear in the English and Chinese statements and assumptions. Every quotient is exact by central-binomial divisibility.",
+          "definitions": "Section 2, printed page 3, defines signed unit coordinate steps from the origin and V_r by prefix addition. Consecutive vertices recover the signed step sequence uniquely.",
+          "hypotheses": "k is any positive integer. The counted paths have x(V_r) = 0 at every vertex, z(V_r) ≥ 0 for every nonempty prefix, and z(V_k) = 0.",
+          "reviewer": "site-review-LhbNVAEvPSM1G8xX7G_PFyi02O7Q8Ext8mDdcDRgNV4",
+          "scope": "The question is the complete yes-or-no identity of Conjecture 2 for the yz-plane. A proof of the equality for all positive lengths or a single valid counterexample decides it.",
+          "source_statement": "Section 6, Conjecture 2, printed and PDF page 23, reads “For k ≥ 1, the number of paths in C3+ (k) that are completely contained in the yz−plane is” followed by the sum from i = 1 to k + 1 of binom(2i, i) binom(k, i − 1) divided by i + 1."
+        },
+        "dependencies": "Original definitions on page 3, Figure 1 on page 4, Theorem 13 and its dimension-two specialization on page 19, Conjecture 2 on page 23, Table 4 on page 24, and the publication note on page 27. The fixed Trureturing module gives the exact-division check and result2. The existing Solution.lean uses definitional equality to change the frozen target’s negation to the negation of claim2.",
+        "domains": "k ranges over positive natural numbers. For each k the ambient path type is Fin k → Fin 3 × Bool. Prefix vertices are in the cubic integer lattice.",
+        "evidence": {
+          "audit_sha256": "047e548284c66d9ea67221b0d9ed0280be634ca7846e3c0513846f08215521df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d98c8d48044b5c851299476c437c9c6dd64a65f10466d20a18ad12cf3a68458a"
+        },
+        "nonvacuity": "For every positive k the all-positive-y path satisfies the filters. At k = 3, counting paths with zero or two vertical steps gives 8 + 6 = 14, whereas the exact sum gives 36.",
+        "preparer": "site-publication-a340eef812e1c157d3e50f8a8a79868d79c10bfa",
+        "reviewer": "site-review-LhbNVAEvPSM1G8xX7G_PFyi02O7Q8Ext8mDdcDRgNV4",
+        "source_sha256": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286",
+        "target_digest": "2100a87e482c2df50c8d8d140ce3b983c4a898b0398402ae645ef269f8a218df"
+      },
       "source": {
         "authors": [
           "Rigoberto Flórez",
@@ -36,7 +60,7 @@
         "revision": "a340eef812e1c157d3e50f8a8a79868d79c10bfa",
         "sha256": "4f52f36b9708a895ddaff341ef5889aeeeb4a1ce25e622029135c5e06a346286"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2100a87e482c2df50c8d8d140ce3b983c4a898b0398402ae645ef269f8a218df"
     }
   }
